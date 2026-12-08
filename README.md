@@ -16,9 +16,9 @@ Desenvolvido no âmbito da unidade curricular de **Algoritmia e Programação** 
 | Membro | Nº de Aluno | Tarefas  |
 | :--- | :---: | :--- | 
 | **Laura Gaspar**  | `[Nº 55546]` | 1 (Load), 8 (Fire Spread - 1 step),13 (Report File), 16 (Firebreak Test) |
-| **Alexandre Boretsky**  | `[Nº] ` | 2 (Display), 5 (Statistics), 10 (Multi-day Evolution), 14 (Firefighting Teams) |
-| **João Dias**  | `[Nº]` | 3 (Risk Map), 7 (Watchtower), 6 (Firebreak Candidates), 11 (Evacuation Route) |
-| **Rodrigo vieira**  | `[Nº]` | 4 (Weather Adjustment), 9 (Full Simulation), 12 (Fuel Clusters), 15 (Safest Crossing Route)|
+| **Alexandre Boretsky**  | `[Nº55636] ` | 2 (Display), 5 (Statistics), 10 (Multi-day Evolution), 14 (Firefighting Teams) |
+| **João Dias**  | `[Nº 56288.]` | 3 (Risk Map), 7 (Watchtower), 6 (Firebreak Candidates), 11 (Evacuation Route) |
+| **Rodrigo vieira**  | `[Nº55276]` | 4 (Weather Adjustment), 9 (Full Simulation), 12 (Fuel Clusters), 15 (Safest Crossing Route)|
 
 
 ---
