@@ -51,6 +51,3 @@ def carregar_ficheiro(nome):
         print(" ".join(linha))
 
     return mapa
-
-
-carregar_ficheiro("João Dias/valbom.txt")
