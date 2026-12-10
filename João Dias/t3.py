@@ -1,5 +1,3 @@
-from t1 import carregar_ficheiro
-
 
 def nivel_risco(valor):
     if valor == -1:
