@@ -71,5 +71,3 @@ def carregar_ficheiro(nome):
     return (matriz, regiao, data, hora), None
 
 
-
-
