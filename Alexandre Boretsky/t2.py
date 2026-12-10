@@ -10,3 +10,4 @@ def matrix_display(matrix):
             text = "--" if v == -1 else str(v)
             cells.append(text.rjust(width))
         print(" ".join(cells))
+        
