@@ -64,10 +64,6 @@ def mostrar_mapa(matriz, a_arder):
 
 def tarefa_propagacao(dados):
     # Tarefa 8: pede a ignição e o vento, faz 1 passo e mostra o mapa
-    if not dados or dados[0] is None or len(dados[0]) == 0:
-        print("Error: no file loaded yet.")
-        return
-
     matriz = dados[0]
 
     try:

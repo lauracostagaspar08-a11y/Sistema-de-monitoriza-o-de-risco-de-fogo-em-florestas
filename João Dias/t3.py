@@ -31,3 +31,4 @@ def tarefa_3_mapa_risco(matriz):
     return mapa
 
 
+
