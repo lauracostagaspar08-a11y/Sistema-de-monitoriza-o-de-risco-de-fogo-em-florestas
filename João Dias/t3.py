@@ -53,4 +53,4 @@ def carregar_ficheiro(nome):
     return mapa
 
 
-carregar_ficheiro("João Dias/valbom.txt")
+#carregar_ficheiro("João Dias/valbom.txt")
