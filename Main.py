@@ -45,7 +45,7 @@ def main():
             if dados is None:
                 print("Error: no file loaded yet.")
             else:
-                tarefa_6_aceiros(dados[0])
+                tarefa_6_firebreaks(dados[0])
 
         elif opcao == "8":
             tarefa_propagacao(dados)
