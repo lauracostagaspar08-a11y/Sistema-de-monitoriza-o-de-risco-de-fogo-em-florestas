@@ -13,32 +13,10 @@ def nivel_risco(valor):
         return "X"
 
 
-def carregar_ficheiro(nome):
-    try:
-        ficheiro = open(nome, "r")
-    except FileNotFoundError:
-        print("Error: file '" + nome + "' not found. Nothing was loaded.")
+def tarefa_3_mapa_risco(matriz):
+    if matriz is None or len(matriz) == 0:
+        print("Error: no file loaded yet.")
         return None
-
-    linhas_lidas = ficheiro.readlines()
-    ficheiro.close()
-
-    linhas = []
-    for l in linhas_lidas:
-        if l.strip() != "":
-            linhas.append(l)
-
-    if len(linhas) < 2:
-        print("Error: incomplete file. Nothing was loaded.")
-        return None
-
-    matriz = []
-    for l in linhas[2:]:
-        partes = l.split()
-        linha_numeros = []
-        for p in partes:
-            linha_numeros.append(int(p))
-        matriz.append(linha_numeros)
 
     mapa = []
     for linha in matriz:
@@ -51,3 +29,6 @@ def carregar_ficheiro(nome):
         print(" ".join(linha))
 
     return mapa
+
+
+
