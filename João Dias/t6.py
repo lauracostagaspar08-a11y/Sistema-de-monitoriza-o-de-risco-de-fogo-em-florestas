@@ -42,5 +42,4 @@ def tarefa_6_aceiros(matriz):
         for c in colunas_candidatas:
             print("Column " + str(c))
 
-#.
 
