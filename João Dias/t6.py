@@ -10,7 +10,7 @@ def tarefa_6_firebreak(matriz):
     colunas_candidatas = []
 
     # 1. Verificar cada linha (de cima para baixo)
-    for r in range(num_linhas):
+    for r in range(num_linhas): 
         conta = 0
         for c in range(num_colunas):
             if matriz[r][c] == -1:

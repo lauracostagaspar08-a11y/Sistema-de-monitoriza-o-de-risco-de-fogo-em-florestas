@@ -1,74 +1,70 @@
-def e_inteiro(texto):
-    # devolve True se o texto for um número inteiro, senão False
-    try:
-        int(texto)
-        return True
-    except ValueError:
-        return False
+
+import os
+import sys
+
+base_dir = os.path.dirname(os.path.abspath(__file__))
+for pasta in ["Alexandre Boretsky", "João Dias", "Laura Gaspar", "Rodrigo Vieira"]:
+    caminho = os.path.join(base_dir, pasta)
+    if caminho not in sys.path:
+        sys.path.append(caminho)
+
+from t1 import carregar_ficheiro
+from t3 import tarefa_3_mapa_risco
+from t6 import tarefa_6_firebreak
+from t8 import tarefa_propagacao
 
 
-def carregar_ficheiro(nome):
-  
-    try:
-        ficheiro = open(nome, "r")  # só para ler
-    except FileNotFoundError:
-        return None, "Error: file '" + nome + "' not found. Nothing was loaded."
-    
-    todas = ficheiro.readlines()  # ler as linhas
-    ficheiro.close()
+def main():
+    dados = None
 
-    linhas = []
-    for l in todas:
-        if l.strip() != "":  # ignora linhas vazias
-            linhas.append(l)
+    while True:
+        print("\n=== MENU ===")
+        print("1 - Carregar ficheiro (T1)")
+        print("3 - Mapa de risco (T3)")
+        print("6 - Corta-fogos naturais (T6)")
+        print("8 - Propagacao do fogo - 1 passo (T8)")
+        print("0 - Sair")
 
-    if len(linhas) < 2:
-        return None, "Error: incomplete file. Nothing was loaded."
+        opcao = input("Escolhe uma opcao: ").strip()
 
-    cabecalho = linhas[0].strip().split(";")  # o strip tira os espaços e o split corta em pedaços e remove o ;
-    if len(cabecalho) != 3:
-        return None, "Error: invalid header. Nothing was loaded."
-    
-    regiao = cabecalho[0].strip()  # tira os espaços
-    data = cabecalho[1].strip()
-    hora = cabecalho[2].strip()
+        if opcao == "1":
+            nome = input("Ficheiro (ex: valbom.txt): ").strip()
+            dados, erro = carregar_ficheiro(nome)
+            if erro:
+                print(erro)
+            else:
+                _, regiao, data, hora = dados
+                print("Carregado:", regiao, "|", data, "|", hora)
 
-    dimensoes = linhas[1].split()  # ainda está em texto
-    if len(dimensoes) != 2 or not e_inteiro(dimensoes[0]) or not e_inteiro(dimensoes[1]):
-        return None, "Error: invalid dimensions line. Nothing was loaded."
-    
-    num_linhas = int(dimensoes[0])  # converte para número inteiro e guarda em num_linhas
-    num_colunas = int(dimensoes[1])  # converte para número inteiro e guarda em num_colunas
+        elif opcao == "3":
+            if dados is None:
+                print("Error: no file loaded yet.")
+            else:
+                resultado = tarefa_3_mapa_risco(dados[0])
+                print("Mapa calculado:", resultado)
 
-    if len(linhas) - 2 != num_linhas:  # tira-se 2 porque são o cabeçalho e as dimensões
-        return None, ("Error: the file has " + str(len(linhas) - 2) + " rows instead of "
-                      + str(num_linhas) + ". Nothing was loaded.")
+        elif opcao == "6":
+            if dados is None:
+                print("Error: no file loaded yet.")
+            else:
+                tarefa_6_firebreak(dados[0])
 
-    matriz = []
-    for i in range(2, len(linhas)):
-        valores = linhas[i].split()
-        n_linha = i - 1 
+        elif opcao == "8":
+            if dados is None:
+                print("Error: no file loaded yet.")
+            else:
+                tarefa_propagacao(dados)
 
-        if len(valores) != num_colunas:
-            return None, ("Error: row " + str(n_linha) + " has " + str(len(valores))
-                          + " values instead of " + str(num_colunas)
-                          + ". Nothing was loaded.")
+        elif opcao == "0":
+            break
 
-        linha_matriz = []
-        for v in valores:
-            # o valor é um inteiro?
-            if not e_inteiro(v):
-                return None, ("Error: invalid value " + v + " in row " + str(n_linha)
-                              + " (it must be an integer).")
-            numero = int(v)
-            # o único negativo permitido é -1
-            if numero < -1:
-                return None, ("Error: invalid value " + str(numero) + " in row "
-                              + str(n_linha) + " (the only negative value allowed is -1).")
-            linha_matriz.append(numero)
-        matriz.append(linha_matriz)
+        else:
+            print("Opcao invalida.")
 
-    return (matriz, regiao, data, hora), None
+
+if __name__ == "__main__":
+    main()
+
 
 
 
