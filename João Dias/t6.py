@@ -26,7 +26,7 @@ def encontrar_candidatos(matriz):
     return linhas_candidatas, colunas_candidatas
 
 
-def tarefa_6_aceiros(matriz):
+def tarefa_6_firebreaks(matriz):
     if matriz is None or len(matriz) == 0:
         print("Error: no file loaded yet.")
         return
