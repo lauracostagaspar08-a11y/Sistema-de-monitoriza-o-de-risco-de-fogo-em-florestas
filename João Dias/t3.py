@@ -1,3 +1,6 @@
+from t1 import carregar_ficheiro
+
+
 def nivel_risco(valor):
     if valor == -1:
         return "."
@@ -29,6 +32,3 @@ def tarefa_3_mapa_risco(matriz):
         print(" ".join(linha))
 
     return mapa
-
-
-
