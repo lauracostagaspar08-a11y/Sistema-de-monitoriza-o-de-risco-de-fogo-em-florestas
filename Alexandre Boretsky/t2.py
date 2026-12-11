@@ -1,12 +1,14 @@
 def matrix_display(matrix):
-    width = 2
-    for row in matrix:
-        for v in row:
-            if v != -1 and len(str(v)) > width:
-                width = len(str(v))
-    for row in matrix:
-        cells = []
-        for v in row:
-            text = "--" if v == -1 else str(v)
-            cells.append(text.rjust(width))
-        print(" ".join(cells))
+    for i in range(len(matrix)):
+        for j in range(len(matrix[i])):
+            if matrix[i][j] == -1:
+              matrix[i][j] = "--"
+
+        print(str(matrix[i][j]).rjust(largura), end="")
+
+    largura = 2
+    for i in range(len(matrix)):
+     for j in range(len(matrix[i])):
+        if matrix[i][j] != -1:
+            if len(str(matrix[i][j])) > largura:
+                largura = len(str(matrix[i][j]))
