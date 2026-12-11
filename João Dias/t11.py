@@ -1,6 +1,10 @@
+from t3 import nivel_risco
+
+
 def celula_segura(valor):
-    # Segura apenas se for L (0 a 19) ou M (20 a 39)
-    return 0 <= valor <= 39
+    # Segura apenas se for L ou M (usando a funcao da Tarefa 3)
+    risco = nivel_risco(valor)
+    return risco == "L" or risco == "M"
 
 
 def e_borda(r, c, num_linhas, num_colunas):
@@ -15,10 +19,14 @@ def tarefa_11_rota_evacuacao(matriz):
     num_linhas = len(matriz)
     num_colunas = len(matriz[0])
 
-    r_inicio = int(input("Village row: "))
-    c_inicio = int(input("Village column: "))
+    try:
+        r_inicio = int(input("Village row: "))
+        c_inicio = int(input("Village column: "))
+    except ValueError:
+        print("Error: the village position must be two integers.")
+        return
 
-    # Validar se está dentro do mapa e se a própria aldeia é L ou M
+    # Validar se esta dentro do mapa e se a propria aldeia e L ou M
     if r_inicio < 0 or r_inicio >= num_linhas or c_inicio < 0 or c_inicio >= num_colunas:
         print("No safe route")
         return
@@ -27,18 +35,19 @@ def tarefa_11_rota_evacuacao(matriz):
         print("No safe route")
         return
 
-    # Caso especial: a aldeia já está na borda (0 passos)
+    # Caso especial: a aldeia ja esta na borda (0 passos)
     if e_borda(r_inicio, c_inicio, num_linhas, num_colunas):
         print("Route: (" + str(r_inicio) + ", " + str(c_inicio) + ")")
         print("Steps: 0")
         return
 
-    # Fila de espera para explorar por camadas (1 passo, 2 passos, 3 passos...)
+    # Fila para explorar por camadas (1 passo, 2 passos, 3 passos...)
     fila = [(r_inicio, c_inicio, [(r_inicio, c_inicio)])]
     visitados = [(r_inicio, c_inicio)]
 
-    # Direções: Norte (-1, 0), Este (0, 1), Sul (1, 0), Oeste (0, -1)
-    direcoes = [(-1, 0), (0, 1), (1, 0), (0, -1)]
+    # Direcoes: Norte (-1, 0), Este (0, 1), Sul (1, 0), Oeste (0, -1)
+    var_linha = [-1, 0, 1, 0]
+    var_colunas = [0, 1, 0, -1]
 
     melhor_rota = None
     menor_distancia = -1
@@ -63,9 +72,9 @@ def tarefa_11_rota_evacuacao(matriz):
                     melhor_rota = caminho
             continue
 
-        for dr, dc in direcoes:
-            nr = r + dr
-            nc = c + dc
+        for k in range(4):
+            nr = r + var_linha[k]
+            nc = c + var_colunas[k]
             if 0 <= nr < num_linhas and 0 <= nc < num_colunas:
                 if (nr, nc) not in visitados and celula_segura(matriz[nr][nc]):
                     visitados.append((nr, nc))
@@ -80,21 +89,3 @@ def tarefa_11_rota_evacuacao(matriz):
             partes_texto.append("(" + str(pos[0]) + ", " + str(pos[1]) + ")")
         print("Route: " + " -> ".join(partes_texto))
         print("Steps: " + str(menor_distancia))
-
-
-# --- Bloco apenas para testares sozinho (o main.py ignora esta parte) ---
-if __name__ == "__main__":
-    ficheiro = open("Valbom.txt", "r")
-    linhas = ficheiro.readlines()
-    ficheiro.close()
-
-    matriz_teste = []
-    for l in linhas[2:]:
-        if l.strip() != "":
-            partes = l.split()
-            linha_numeros = []
-            for p in partes:
-                linha_numeros.append(int(p))
-            matriz_teste.append(linha_numeros)
-
-    tarefa_11_rota_evacuacao(matriz_teste)
