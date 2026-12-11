@@ -1,17 +1,4 @@
-def nivel(valor):
-    if valor == -1:
-        return "."
-    elif valor < 20:
-        return "L"
-    elif valor < 40:
-        return "M"
-    elif valor < 60:
-        return "H"
-    elif valor < 80:
-        return "V"
-    else:
-        return "X"
-
+from t3 import nivel_risco
 
 def direcao_vento(vento):
     # devolve (variação da linha, variação da coluna) PARA ONDE o vento sopra
@@ -55,7 +42,7 @@ def propagar_fogo(matriz, a_arder, vento):
                     vc = c + var_colunas[k]
 
                     if 0 <= vl < num_linhas and 0 <= vc < num_colunas:  # o vizinho está dentro da matriz?
-                        n = nivel(matriz[vl][vc])
+                        n = nivel_risco(matriz[vl][vc])
                         if n == "H" or n == "V" or n == "X":
                             novo[vl][vc] = True
                         elif n == "M" and var_linha[k] == vento_l and var_colunas[k] == vento_c:
@@ -70,7 +57,7 @@ def mostrar_mapa(matriz, a_arder):
             if a_arder[l][c]:
                 simbolo = "*"
             else:
-                simbolo = nivel(matriz[l][c])
+                simbolo = nivel_risco(matriz[l][c])
             texto = texto + simbolo + " "
         print(texto.strip())
 
