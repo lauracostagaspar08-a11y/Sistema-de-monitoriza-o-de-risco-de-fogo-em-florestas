@@ -1,18 +1,17 @@
+from t5 import calcular_estatisticas
+
 def media_janela(matriz, r, c, raio):
-    soma = 0
-    conta_combustiveis = 0
-
+    submatriz = []
     for i in range(r - raio, r + raio + 1):
+        linha_janela = []
         for j in range(c - raio, c + raio + 1):
-            valor = matriz[i][j]
-            if valor != -1:
-                soma = soma + valor
-                conta_combustiveis = conta_combustiveis + 1
+            linha_janela.append(matriz[i][j])
+        submatriz.append(linha_janela)
 
-    if conta_combustiveis == 0:
-        return None
-
-    return round(soma / conta_combustiveis, 2)
+    _, total, soma, _, _ = calcular_estatisticas(submatriz)
+    if total == 0:
+        return -1
+    return soma / total
 
 
 def tarefa_7_torre_vigia(matriz):
@@ -23,34 +22,49 @@ def tarefa_7_torre_vigia(matriz):
     num_linhas = len(matriz)
     num_colunas = len(matriz[0])
 
-    # O maior K permitido é o menor lado da matriz
-    max_k = num_linhas
-    if num_colunas < num_linhas:
-        max_k = num_colunas
+    try:
+        k = int(input("Window size K (odd integer >= 3): "))
+    except ValueError:
+        print("Error: K must be an odd integer >= 3.")
+        return
 
-    k = int(input("Enter K: "))
-
-    # Validar K: tem de ser ímpar, >= 1 e <= max_k
-    if k < 1 or k > max_k or k % 2 == 0:
-        print("Invalid K: it must be odd, at least 1 and at most " + str(max_k) + ".")
+    if k < 3 or k % 2 == 0 or k > num_linhas or k > num_colunas:
+        print("Error: invalid window size K.")
         return
 
     raio = k // 2
-    melhor_media = -1.0
-    melhor_r = -1
-    melhor_c = -1
+    melhor_media = -1
+    melhor_pos = None
 
-    # Percorrer todos os centros possíveis (r, c) onde cabe uma janela K x K
     for r in range(raio, num_linhas - raio):
         for c in range(raio, num_colunas - raio):
-            media = media_janela(matriz, r, c, raio)
-            if media is not None and media > melhor_media:
-                melhor_media = media
-                melhor_r = r
-                melhor_c = c
+            if matriz[r][c] == -1:
+                continue
 
-    if melhor_r == -1:
-        print("No suitable location.")
+            media = media_janela(matriz, r, c, raio)
+            if media != -1 and media > melhor_media:
+                melhor_media = media
+                melhor_pos = (r, c)
+
+    if melhor_pos is None:
+        print("No valid watchtower location found.")
     else:
-        print("Watchtower at (" + str(melhor_r) + ", " + str(melhor_c) + ")")
-        print("Average of the window: " + f"{melhor_media:.2f}")
+        print(f"Best watchtower location: {melhor_pos} with average risk {melhor_media:.2f}")
+
+
+# --- Bloco apenas para testares sozinho (o main.py ignora esta parte) ---
+if __name__ == "__main__":
+    ficheiro = open("Valbom.txt", "r")
+    linhas = ficheiro.readlines()
+    ficheiro.close()
+
+    matriz_teste = []
+    for l in linhas[2:]:
+        if l.strip() != "":
+            partes = l.split()
+            linha_numeros = []
+            for p in partes:
+                linha_numeros.append(int(p))
+            matriz_teste.append(linha_numeros)
+
+    tarefa_7_torre_vigia(matriz_teste)
