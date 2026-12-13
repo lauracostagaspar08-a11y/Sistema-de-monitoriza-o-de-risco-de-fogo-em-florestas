@@ -1,13 +1,21 @@
-def matrix_display(matrix):
-    width = 2
-    for row in matrix:
-        for v in row:
-            if v != -1 and len(str(v)) > width:
-                width = len(str(v))
-    for row in matrix:
-        cells = []
-        for v in row:
-            text = "--" if v == -1 else str(v)
-            cells.append(text.rjust(width))
-        print(" ".join(cells))
-        
+def matrix_display(matriz):
+    largura = 2
+
+    for i in range(len(matriz)):
+        for j in range(len(matriz[i])):
+            if matriz[i][j] != -1:
+                if len(str(matriz[i][j])) > largura:
+                    largura = len(str(matriz[i][j]))
+
+    for i in range(len(matriz)):
+        valores = []
+
+        for j in range(len(matriz[i])):
+            if matriz[i][j] == -1:
+                texto = "--"
+            else:
+                texto = str(matriz[i][j])
+
+            valores.append(texto.rjust(largura))
+
+        print(" ".join(valores))

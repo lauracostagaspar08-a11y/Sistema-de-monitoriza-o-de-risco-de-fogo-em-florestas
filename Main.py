@@ -1,3 +1,4 @@
+
 import os
 import sys
 
@@ -30,6 +31,7 @@ def main():
     from t11 import tarefa_11_rota_evacuacao
     from t12 import tarefa_clusters
     from t13 import tarefa_13_relatorio
+    from t14 import tarefa_equipas
     from t15 import tarefa_travessia
     from t16 import tarefa_16_corta_fogo
 
@@ -50,6 +52,7 @@ def main():
         print("11 - Evacuation Route (T11)")
         print("12 - Fuel Clusters (T12)")
         print("13 - Report File (T13)")
+        print("14 - Firefighting Teams (T14)")
         print("15 - Safest Crossing Route (T15)")
         print("16 - Firebreak Test (T16)")
         print("0 - Exit")
@@ -82,8 +85,8 @@ def main():
             except (OSError, ValueError, IndexError) as erro:
                 print("Error:", erro)
 
-        elif opcao not in ["2", "3", "4", "5", "6", "7",
-                           "8", "9", "11", "12", "13", "15", "16"]:
+        elif opcao not in ["2", "3", "4", "5", "6", "7", "8",
+                           "9", "11", "12", "13", "14", "15", "16"]:
             print("Invalid option.")
 
         elif dados is None:
@@ -121,6 +124,9 @@ def main():
 
         elif opcao == "13":
             tarefa_13_relatorio(dados)
+
+        elif opcao == "14":
+            tarefa_equipas(dados)
 
         elif opcao == "15":
             tarefa_travessia(dados)
