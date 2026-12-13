@@ -96,3 +96,74 @@ def calcular_mudancas(matriz1, matriz2):
     percentagem = (mudaram / total) * 100
 
     return percentagem
+
+
+def tres_maiores_aumentos(primeira, ultima):
+
+    aumentos = []
+
+    for i in range(len(primeira)):
+        for j in range(len(primeira[i])):
+
+            valor_inicial = primeira[i][j]
+            valor_final = ultima[i][j]
+
+            if valor_inicial == -1 or valor_final == -1:
+                continue
+
+            aumento = valor_final - valor_inicial
+
+            aumentos.append((aumento, i, j))
+
+    aumentos.sort(key=lambda elemento: elemento[0], reverse=True)
+
+    return aumentos[:3]
+
+def evolucao_multidia(pasta):
+
+    medicoes = carregar_medicoes(pasta)
+
+    if len(medicoes) < 2:
+        print("Not enough measurements.")
+        return
+
+    
+    primeira_matriz = medicoes[0][1]
+
+    for data_hora, matriz in medicoes:
+
+        if len(matriz) != len(primeira_matriz):
+            print("Inconsistent matrix dimensions.")
+            return
+
+        for i in range(len(matriz)):
+            if len(matriz[i]) != len(primeira_matriz[i]):
+                print("Inconsistent matrix dimensions.")
+                return
+
+    
+    for i in range(len(medicoes) - 1):
+
+        data1 = medicoes[i][0]
+        data2 = medicoes[i + 1][0]
+
+        matriz1 = medicoes[i][1]
+        matriz2 = medicoes[i + 1][1]
+
+        percentagem = calcular_mudancas(matriz1, matriz2)
+
+        print(f"Changes from {data1} to {data2}: {percentagem:.2f}%")
+
+    
+    primeira = medicoes[0][1]
+    ultima = medicoes[-1][1]
+
+    maiores = tres_maiores_aumentos(primeira, ultima)
+
+    print("Three largest increases:")
+
+    for aumento, i, j in maiores:
+        print(f"Position ({i}, {j}): +{aumento}")
+
+
+evolucao_multidia("medicoes")
