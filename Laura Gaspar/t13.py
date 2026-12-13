@@ -1,5 +1,5 @@
 from t3 import nivel_risco
-from t9 import contar_combustiveis
+from t5 import calcular_estatisticas, NIVEIS, NOMES
 
 
 def simbolo_risco(valor):
@@ -52,43 +52,20 @@ def tarefa_13_relatorio(dados):
 
     ficheiro.write("\nStatistics:\n")
 
-    total = contar_combustiveis(matriz)
-
-    for nivel in ["L", "M", "H", "V", "X"]:
-        conta = 0
-
-        for linha in matriz:
-            for valor in linha:
-                if nivel_risco(valor) == nivel:
-                    conta = conta + 1
-
-        if total > 0:
-            percentagem = conta * 100 / total
-        else:
-            percentagem = 0
-
-        ficheiro.write(f"{nivel}: {percentagem:.2f}%\n")
-
-    soma = 0
-    maximo = -1
-
-    for l in range(len(matriz)):
-        for c in range(len(matriz[l])):
-            valor = matriz[l][c]
-
-            if valor != -1:
-                soma = soma + valor
-
-                if valor > maximo:
-                    maximo = valor
-                    linha_max = l
-                    coluna_max = c
+    contadores, total, soma, maximo, posicao = calcular_estatisticas(matriz)
 
     if total > 0:
+        for k in range(len(NIVEIS)):
+            percentagem = contadores[k] * 100 / total
+
+            ficheiro.write(f"{NIVEIS[k]} ({NOMES[k]}): "
+                           f"{percentagem:.2f}%\n")
+
         media = soma / total
-        ficheiro.write(f"Average: {media:.2f}\n")
-        ficheiro.write(f"Maximum: {maximo} at "
-                       f"({linha_max}, {coluna_max})\n")
+
+        ficheiro.write(f"Average of combustible cells: {media:.2f}\n")
+        ficheiro.write(f"Maximum value: {maximo} at {posicao}\n")
+
     else:
         ficheiro.write("No combustible cells.\n")
 
