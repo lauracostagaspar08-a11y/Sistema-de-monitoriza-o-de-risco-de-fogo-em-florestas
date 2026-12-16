@@ -52,19 +52,3 @@ def tarefa_7_torre_vigia(matriz):
         print(f"Best watchtower location: {melhor_pos} with average risk {melhor_media:.2f}")
 
 
-# --- Bloco apenas para testares sozinho (o main.py ignora esta parte) ---
-if __name__ == "__main__":
-    ficheiro = open("Valbom.txt", "r")
-    linhas = ficheiro.readlines()
-    ficheiro.close()
-
-    matriz_teste = []
-    for l in linhas[2:]:
-        if l.strip() != "":
-            partes = l.split()
-            linha_numeros = []
-            for p in partes:
-                linha_numeros.append(int(p))
-            matriz_teste.append(linha_numeros)
-
-    tarefa_7_torre_vigia(matriz_teste)
